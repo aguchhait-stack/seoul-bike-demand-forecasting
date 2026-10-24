@@ -1,0 +1,6 @@
+*
+!.gitignore
+!README.md
+!assessment_1.ipynb
+!data/
+!data/SeoulBikeData.csv
