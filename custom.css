@@ -1,0 +1,75 @@
+/* Soft Slate Backdrop */
+.reveal-viewport {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+}
+
+.reveal {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  color: #1e293b;
+}
+
+/* Title Slide */
+.reveal .slides section#title-slide {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  text-align: left;
+  padding: 50px 60px;
+  border-radius: 14px;
+  border-left: 10px solid #38bdf8;
+}
+
+#title-slide .title { font-size: 1.7em; color: #ffffff; }
+#title-slide .author { font-size: 1.1em; color: #7dd3fc; }
+
+/* Slide Headings */
+.reveal h2 {
+  font-size: 1.3em;
+  color: #0f172a;
+  border-bottom: 3px solid #0284c7;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+/* Clean Bullet Spacing */
+.reveal ul, .reveal ol { line-height: 1.45; }
+.reveal li { margin-bottom: 10px; }
+
+/* Auto-Fit Tables */
+.reveal table {
+  font-size: 0.65em;
+  background: #ffffff;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.reveal table th {
+  background-color: #0284c7;
+  color: #ffffff;
+  padding: 8px 12px;
+}
+
+.reveal table td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+/* Auto-Fit Charts */
+.reveal img, .reveal svg {
+  max-height: 450px !important;
+  width: auto !important;
+  display: block;
+  margin: 10px auto;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* Slide Counter */
+.reveal .slide-number {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 16px;
+}
