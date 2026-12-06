@@ -73,3 +73,9 @@
   border-radius: 6px;
   font-size: 16px;
 }
+
+/* Footer hint */
+.reveal .footer {
+  font-size: 0.35em;
+  color: #94a3b8;
+}
