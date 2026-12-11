@@ -1,35 +1,69 @@
-# Seoul Bike Sharing Demand Forecasting (MA7442 Assessment 3)
+# Seoul Bike Sharing Demand: 24-hour forecast
 
-**Group PG7**
+Forecast hourly bike rentals in Seoul for the next 24 hours, using only information that is
+available at midnight. Based on the MA7442 Modelling Data group project (University of Leicester),
+with the code moved from a notebook into a small Python package with tests and an app.
 
-Predictive modeling and error analysis of hourly public bicycle demand in Seoul, South Korea, built in a Jupyter Notebook and rendered as a Quarto Revealjs presentation.
+## Question
 
-## Overview
-- **Goal:** Forecast hourly bike rentals 24 hours ahead to support overnight fleet rebalancing, identify temporal and weather demand drivers, and diagnose model error patterns.
-- **Dataset:** [UCI Machine Learning Repository – Seoul Bike Sharing Demand](https://uci.edu) (`data/SeoulBikeData.csv`, 8,760 hourly observations from Dec 2017 – Nov 2018, CC BY 4.0).
-- **Modeling Setups:**
-  - **Setup A (Real Forecast):** Uses historical demand lags (`lag_24`, `lag_168`), lagged weather features, and calendar/temporal features (no same-hour weather leakage).
-  - **Setup B (Perfect Weather):** Adds same-hour observed weather conditions to benchmark weather sensitivity.
-- **Models Evaluated:** Seasonal Naïve Baseline, Linear Regression, Random Forest, and XGBoost (validated using an 80/20 chronological train-test split and `TimeSeriesSplit`).
+1. How accurate is a day-ahead forecast compared with a seasonal naive baseline?
+2. Which features does the model rely on most?
+3. When and where are the forecast errors largest?
 
-## Repository Structure
+## Two setups
+
+| Setup | Features | Count |
+|---|---|---|
+| Real forecast | hour, weekday, is_weekend, Holiday, 24h and 168h lags of demand and weather | 22 |
+| Perfect weather | Real forecast features plus observed same-hour weather | 30 |
+
+Perfect weather is a best case, because a real forecast would use predicted weather.
+
+## Method
+
+- Hourly index. Closed hours (Functioning Day = No) are set to missing and are not forward-filled.
+- Lags are built on the full hourly timeline, so a lag never jumps over a closure.
+- Chronological 80/20 split. Test period: 31 Aug to 30 Nov 2018 (1,562 scored hours).
+- Models: Linear Regression, Random Forest, XGBoost. Tuned with 5-fold TimeSeriesSplit on the training set.
+- Models are chosen by cross-validated RMSE. The test set is only reported.
+- `Seasons` is dropped, because autumn appears only in the test period.
+
+## Results (test set)
+
+| Setup | Model | Test RMSE | Test MAE | Test R² |
+|---|---|---|---|---|
+| Baseline | Seasonal naive (24h) | 436.30 | 252.39 | 0.50 |
+| Real forecast | Linear Regression | 349.55 | 229.09 | 0.68 |
+| Perfect weather | XGBoost (tuned) | 236.25 | 159.79 | 0.85 |
+
+- Real forecast RMSE is 19.9% below the baseline. Perfect weather is 45.9% below.
+- Permutation importance: past demand (lag_24, lag_168) is the top feature in both setups.
+  With observed weather, humidity and temperature come next.
+- Errors are largest at weekday rush hours (08:00 and 18:00) and in rain. Real forecast RMSE rises
+  from 317 (dry) to 811 (rainy). Perfect weather rises from 234 to 277.
+- All results show association, not cause. Only one year of data is used.
+
+Figures are in `reports/figures/`. The full results table is in `reports/model_results.csv`.
+
+## Project structure
+
 ```text
-├── data/
-│   └── SeoulBikeData.csv      # Raw dataset
-├── custom.css                 # Custom Revealjs slide styling
-├── MA7442_A3_PG7.ipynb        # Jupyter Notebook & Quarto Revealjs slides
-├── MA7442_A3_PG7.html         # Rendered self-contained presentation
-└── README.md
+main.py               # run the full pipeline
+src/data.py           # load CSV, mask closed hours
+src/features.py       # calendar features, lags, split, feature sets
+src/models.py         # baselines, tuning, results table
+src/evaluate.py       # error by hour and weather, residuals, permutation importance
+src/plots.py          # all figures (saved with savefig)
+app/streamlit_app.py  # app to compare forecasts on a test day
+tests/                # pytest checks (no forward-fill, lags, split, feature sets)
+notebooks/            # original notebook
 ```
 
-## How to Run
+## Run it
 
-### Prerequisites
-- Python 3.9+ (`pandas`, `numpy`, `matplotlib`, `scikit-learn`, `xgboost`, `statsmodels`, `jupyter`)
-- [Quarto CLI](https://quarto.org)
-
-### Render the Presentation
 ```bash
-quarto render MA7442_A3_PG7.ipynb
+pip install -r requirements.txt
+python main.py
+python -m pytest
+streamlit run app/streamlit_app.py
 ```
-*(Open `MA7442_A3_PG7.html` in a browser and press **S** to view speaker notes.)*

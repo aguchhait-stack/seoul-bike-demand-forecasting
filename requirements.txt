@@ -1,0 +1,9 @@
+pandas
+numpy
+scikit-learn
+xgboost
+statsmodels
+matplotlib
+streamlit
+pytest
+tabulate

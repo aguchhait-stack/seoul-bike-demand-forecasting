@@ -1,10 +1,29 @@
+# ignore everything, then allow only the project
 *
 !.gitignore
+!requirements.txt
+!main.py
 !README.md
-!MA7442_A1_PG7.pdf
+
+!src/
+!src/**
+!app/
+!app/**
+!tests/
+!tests/**
+
+!notebooks/
+!notebooks/MA7442_code_PG7.ipynb
+
+!reports/
+!reports/MA7442_slides_PG7.html
+!reports/MA7442_narrative_PG7.pdf
+
 !data/
 !data/SeoulBikeData.csv
-!MA7442_A3_PG7.ipynb
-!MA7442_A3_PG7.html
-!custom.css
-!MA7442_narrative_PG7.pdf
+
+# never commit
+.env
+.venv/
+__pycache__/
+.DS_Store
