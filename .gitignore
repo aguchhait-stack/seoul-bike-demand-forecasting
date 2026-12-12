@@ -31,3 +31,6 @@ __pycache__/
 !.github/
 !.github/workflows/
 !.github/workflows/ci.yml
+
+!reports/figures/
+!reports/figures/first_test_week.png
