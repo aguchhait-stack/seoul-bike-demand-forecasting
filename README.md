@@ -29,6 +29,8 @@ with the code moved from a notebook into a small Python package with tests and a
 | Real forecast | Linear Regression | 349.55 | 229.09 | 0.68 |
 | Perfect weather | XGBoost (tuned) | 236.25 | 159.79 | 0.85 |
 
+![First Test Week Forecast vs Actual](reports/figures/first_test_week.png)
+
 - Real forecast RMSE is 19.9% below the baseline. Perfect weather is 45.9% below.
 - Permutation importance: past demand (lag_24, lag_168) is the top feature in both setups.
   With observed weather, humidity and temperature come next.
@@ -60,3 +62,19 @@ python main.py
 python -m pytest
 streamlit run app/streamlit_app.py
 ```
+
+---
+
+## 📄 Dataset Citation & License
+
+**Dataset Citation:**  
+Easwaramoorthy, S. (2020). *Seoul Bike Sharing Demand* [Dataset]. UCI Machine Learning Repository. https://doi.org
+
+**Dataset License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+---
+
+## 👨‍💻 Author
+
+**Arijit Guchhait**  
+GitHub: [@aguchhait-stack](https://github.com)
