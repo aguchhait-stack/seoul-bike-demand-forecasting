@@ -22,8 +22,8 @@ def plot_first_week(y_test, pred_A, pred_B, path):
     fig, ax = plt.subplots(figsize=(12, 4.5))
     idx = y_test.index[:168]
     ax.plot(idx, y_test.iloc[:168], label="Actual Demand", color="black", lw=1.8)
-    ax.plot(idx, pred_A[:168], label="Real forecast (Linear)", color=TEAL, ls="--")
-    ax.plot(idx, pred_B[:168], label="Perfect weather (XGBoost)", color=ORANGE, alpha=0.85)
+    ax.plot(idx, pred_A[:168], label="Linear Regression [Real forecast: 349.6 RMSE]", color=TEAL, ls="--")
+    ax.plot(idx, pred_B[:168], label="XGBoost [Perfect weather: 236.2 RMSE]", color=ORANGE, alpha=0.85)
     ticks = pd.date_range(idx[0].normalize(), idx[-1], freq="12h")
     ax.set_xticks(ticks)
     ax.set_xticklabels([t.strftime("%a %d\n%H:%M") for t in ticks], fontsize=7)
@@ -103,8 +103,8 @@ def plot_residual_checks(acf_A, acf_B, res_A, res_B, path):
     """Error autocorrelation (left) and error distribution (right)."""
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.3))
     lags = range(len(acf_A))
-    axes[0].plot(lags, acf_A, color=TEAL, lw=2, label="Real forecast (Linear)")
-    axes[0].plot(lags, acf_B, color=ORANGE, lw=2, label="Perfect weather (XGBoost)")
+    axes[0].plot(lags, acf_A, color=TEAL, lw=2, label="Linear Regression [Real forecast: 349.6 RMSE]")
+    axes[0].plot(lags, acf_B, color=ORANGE, lw=2, label="XGBoost [Perfect weather: 236.2 RMSE]")
     axes[0].axhline(0, color="black", ls="--")
     axes[0].set(title="Residual Autocorrelation", xlabel="Lag (Hours)", ylabel="Autocorrelation")
     axes[0].set_xticks(range(0, 49, 12))
