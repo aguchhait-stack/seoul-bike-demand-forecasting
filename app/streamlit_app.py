@@ -72,7 +72,7 @@ def tab_accuracy():
     if data.empty or not show:
         st.warning("Nothing to show. Choose at least one line and a range with scored hours.")
     else:
-        plot_df = data[show].reset_index().rename(columns={"index": "Timestamp"})
+        plot_df = data[show].rename_axis("Timestamp").reset_index()
         long_df = plot_df.melt("Timestamp", var_name="Series", value_name="Rented Bike Count")
         chart = (
             alt.Chart(long_df)
