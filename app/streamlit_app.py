@@ -118,6 +118,10 @@ def tab_checks():
 
 def main():
     st.set_page_config(page_title="Seoul Bike Demand", layout="wide")
+    if not (REPORTS / "test_predictions.csv").exists():
+        import subprocess, sys
+        with st.spinner("Running forecast pipeline for the first time..."):
+            subprocess.run([sys.executable, "main.py"], check=True)
     st.title("Seoul Bike Sharing: 24-hour demand forecast")
     st.write(
         "Test period: 31 Aug to 30 Nov 2018. Real forecast uses only information available "
