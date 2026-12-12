@@ -78,7 +78,7 @@ def tab_accuracy():
             alt.Chart(long_df)
             .mark_line(strokeWidth=2)
             .encode(
-                x=alt.X("Timestamp:T", title="Date & Hour", axis=alt.Axis(format="%a %d %H:%M", tickCount={"interval": "hour", "step": 12}, labelAngle=0)),
+                x=alt.X("Timestamp:T", title="Date & Hour", axis=alt.Axis(format="%a %d %H:%M", tickCount=14, labelAngle=0)),
                 y=alt.Y("Rented Bike Count:Q", title="Rented Bike Count (Bikes/hr)"),
                 color=alt.Color(
                     "Series:N",
