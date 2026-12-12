@@ -3,8 +3,7 @@
 🔗 **[Live Demo →](https://seoul-bike-demand-forecast.streamlit.app/)**
 
 Forecast hourly bike rentals in Seoul for the next 24 hours, using only information that is
-available at midnight. Based on the MA7442 Modelling Data group project (University of Leicester),
-with the code moved from a notebook into a small Python package with tests and an app.
+available at midnight. Based on the MA7442 Modelling Data group project (University of Leicester).
 
 ## Question
 
@@ -67,10 +66,10 @@ streamlit run app/streamlit_app.py
 
 ## 📚 References
 
-* Breiman, L. (2001) 'Random forests', *Machine Learning*, 45(1), pp. 5–32. Available at: https://doi.org10.1023/A:1010933404324.
-* Easwaramoorthy, S. (2020) *Seoul Bike Sharing Demand* [Dataset], UCI Machine Learning Repository. Available at: https://doi.org10.24432/C5F62R (Accessed: 8 December 2026).
+* Breiman, L. (2001) 'Random forests', *Machine Learning*, 45(1), pp. 5–32. Available at: https://doi.org/10.1023/A:1010933404324.
+* Easwaramoorthy, S. (2020) *Seoul Bike Sharing Demand* [Dataset], UCI Machine Learning Repository. Available at: https://doi.org/10.24432/C5F62R (Accessed: 8 December 2026).
 * Eren, E. and Uz, V.E. (2020) 'A review on bike-sharing: The factors affecting bike-sharing demand', *Sustainable Cities and Society*, 54, 101882.
-* Sathishkumar, V.E., Park, J. and Cho, Y. (2020) 'Using data mining techniques for bike sharing demand prediction in metropolitan city', *Computer Communications*, 153, pp. 353–366. Available at: https://doi.org10.1016/j.comcom.2020.02.007.
+* Sathishkumar, V.E., Park, J. and Cho, Y. (2020) 'Using data mining techniques for bike sharing demand prediction in metropolitan city', *Computer Communications*, 153, pp. 353–366. Available at: https://doi.org/10.1016/j.comcom.2020.02.007.
 
 **Dataset License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
 
