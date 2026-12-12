@@ -1,6 +1,6 @@
 # Seoul Bike Sharing Demand: 24-hour forecast
 
-[![Streamlit App](https://streamlit.io)](https://seoul-bike-demand-forecast.streamlit.app/)
+[![Streamlit App](https://streamlit.io)](https://streamlit.app)
 
 Forecast hourly bike rentals in Seoul for the next 24 hours, using only information that is
 available at midnight. Based on the MA7442 Modelling Data group project (University of Leicester),
