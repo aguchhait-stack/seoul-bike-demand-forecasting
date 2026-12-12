@@ -1,5 +1,8 @@
 # Seoul Bike Sharing Demand: 24-hour forecast
 
+[![Streamlit App](https://streamlit.io)](https://streamlit.app)
+[![CI](https://github.com)](https://github.com)
+
 Forecast hourly bike rentals in Seoul for the next 24 hours, using only information that is
 available at midnight. Based on the MA7442 Modelling Data group project (University of Leicester),
 with the code moved from a notebook into a small Python package with tests and an app.
@@ -9,15 +12,6 @@ with the code moved from a notebook into a small Python package with tests and a
 1. How accurate is a day-ahead forecast compared with a seasonal naive baseline?
 2. Which features does the model rely on most?
 3. When and where are the forecast errors largest?
-
-## Two setups
-
-| Setup | Features | Count |
-|---|---|---|
-| Real forecast | hour, weekday, is_weekend, Holiday, 24h and 168h lags of demand and weather | 22 |
-| Perfect weather | Real forecast features plus observed same-hour weather | 30 |
-
-Perfect weather is a best case, because a real forecast would use predicted weather.
 
 ## Method
 
