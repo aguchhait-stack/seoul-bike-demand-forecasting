@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -71,7 +72,30 @@ def tab_accuracy():
     if data.empty or not show:
         st.warning("Nothing to show. Choose at least one line and a range with scored hours.")
     else:
-        st.line_chart(data[show], color=[COLORS[name] for name in show], height=420)
+        plot_df = data[show].reset_index().rename(columns={"index": "Timestamp"})
+        long_df = plot_df.melt("Timestamp", var_name="Series", value_name="Rented Bike Count")
+        chart = (
+            alt.Chart(long_df)
+            .mark_line(strokeWidth=2)
+            .encode(
+                x=alt.X("Timestamp:T", title="Date", axis=alt.Axis(format="%Y-%m-%d", tickCount="day")),
+                y=alt.Y("Rented Bike Count:Q", title="Rented Bike Count (Bikes/hr)"),
+                color=alt.Color(
+                    "Series:N",
+                    scale=alt.Scale(domain=show, range=[COLORS[name] for name in show]),
+                    legend=alt.Legend(orient="top", title=None),
+                ),
+                strokeDash=alt.condition(
+                    alt.datum.Series == "Real forecast (Linear)",
+                    alt.value([6, 4]),
+                    alt.value([0]),
+                ),
+                tooltip=["Timestamp:T", "Series:N", alt.Tooltip("Rented Bike Count:Q", format=",.0f")],
+            )
+            .properties(height=420)
+            .interactive()
+        )
+        st.altair_chart(chart, use_container_width=True)
         st.caption(f"{len(data):,} scored hours shown. Widen the date range to see the full test period.")
         cols = st.columns(3)
         for col, name in zip(cols, RMSE_COLUMNS):
